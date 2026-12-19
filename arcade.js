@@ -562,3 +562,46 @@ function toggleMusic() {
   if (!musicOn && bgmTimer) { clearTimeout(bgmTimer); bgmTimer = null; monoRunning = false; }
   else if (musicOn) { startMusicLoop(); }
 }
+
+
+let prepCountdown = 0;
+
+const origStartCountdown = startLevel;
+startLevel = function(lvl) {
+  origStartCountdown(lvl);
+  prepCountdown = 180; // 3 seconds (60fps * 3)
+};
+
+const origUpdateAct1Countdown = updateAct1;
+updateAct1 = function() {
+  if (prepCountdown > 0) {
+    if (prepCountdown === 180 || prepCountdown === 120 || prepCountdown === 60) {
+      playBeep(523.25, "sine", 0.14, 0.14);
+    }
+    prepCountdown--;
+    if (prepCountdown === 0) {
+      playBeep(1046.50, "sine", 0.25, 0.16);
+    }
+    playerX += (LANES[playerLane] - playerX) * 0.25;
+    return;
+  }
+  origUpdateAct1Countdown();
+};
+
+const origDrawAct1Countdown = drawAct1;
+drawAct1 = function() {
+  origDrawAct1Countdown();
+  if (prepCountdown > 0) {
+    const W = canvas.width, H = canvas.height;
+    const sec = Math.ceil(prepCountdown / 60);
+    ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+    ctx.beginPath(); ctx.roundRect(W/2 - 135, H/2 - 75, 270, 140, 20); ctx.fill();
+    ctx.strokeStyle = "#facc15"; ctx.lineWidth = 4; ctx.stroke();
+
+    ctx.fillStyle = "#38bdf8"; ctx.font = "bold 15px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(lang === "en" ? "MEMORIZE YOUR PACK LIST!" : "GUARDA LA LISTA IN ALTO!", W/2, H/2 - 36);
+
+    ctx.fillStyle = "#facc15"; ctx.font = "900 64px sans-serif";
+    ctx.fillText(String(sec), W/2, H/2 + 28);
+  }
+};
