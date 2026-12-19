@@ -158,7 +158,7 @@ function startLevel(lvl) {
   const list = lvl <= LEVEL_LISTS.length ? LEVEL_LISTS[lvl - 1] : ALL_ITEMS.slice(0, Math.min(8, 5 + (lvl - 5)));
   requiredChecklist = list.map(ic => ({ icon: ic, done: false }));
   targetItems = requiredChecklist.length;
-  itemsCollected = 0; lives = 3; combo = 0;
+  itemsCollected = 0; lives = 3; combo = 0; prepCountdown = 180;
   packTimer = Math.max(20, 34 - lvl * 2) * 60;
   playerLane = 1; playerX = canvas.width / 2;
   entities = new Array(); particles = new Array(); shake = 0;
@@ -566,11 +566,7 @@ function toggleMusic() {
 
 let prepCountdown = 0;
 
-const origStartCountdown = startLevel;
-startLevel = function(lvl) {
-  origStartCountdown(lvl);
-  prepCountdown = 180; // 3 seconds (60fps * 3)
-};
+
 
 const origUpdateAct1Countdown = updateAct1;
 updateAct1 = function() {
