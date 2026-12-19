@@ -601,3 +601,17 @@ drawAct1 = function() {
     ctx.fillText(String(sec), W/2, H/2 + 28);
   }
 };
+
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const b = document.getElementById("btn-install");
+  if (b) b.style.display = "inline-block";
+});
+function installPWA() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+  }
+}
