@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Flight Rush — 5-Level Airport Arcade (EN/IT)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="arcade-shell">
+    <div class="top-bar">
+      <div class="logo">✈️ FLIGHT <span>RUSH</span></div>
+      <div class="top-controls">
+        <button id="btn-sound" class="pill-btn" onclick="toggleSound()">🔊 SFX</button>
+        <button id="btn-lang" class="pill-btn" onclick="toggleLang()">🇬🇧 EN / 🇮🇹 IT</button>
+      </div>
+    </div>
+
+    <div class="canvas-frame">
+      <canvas id="gameCanvas" width="420" height="680"></canvas>
+
+      <div id="ui-overlay" class="overlay">
+        <div class="overlay-box"><div class="badge" id="ov-badge">5-LEVEL AIRPORT CHALLENGE</div>
+        <h1 id="ov-title">FLIGHT RUSH</h1>
+        <p id="ov-desc">Pack your bag in time without exceeding 10 kg, catch your flight, and grab your suitcase on the belt across 5 increasingly fast levels!</p>
+
+        <div id="ov-stats" class="stats-card" style="display:none;">
+          <div class="big-score" id="ov-score">0</div>
+          <div class="rank-lbl" id="ov-rank">LEVEL 1 CLEARED</div>
+          <p id="ov-detail" class="detail-txt"></p>
+        </div>
+
+        <button id="btn-start" class="play-btn" onclick="startLevel(1)">▶ START LEVEL 1</button>
+
+        <div id="share-row" class="share-row" style="display:none;">
+          <button class="sub-btn" onclick="downloadPoster()">📸 Save Score Card</button>
+          <button class="sub-btn" onclick="shareScore()">🔗 Copy Challenge</button>
+        </div>
+
+        <div class="footer-links">
+          <span>SocialAi Studio:</span>
+          <a href="https://niemmola.gumroad.com/l/markupsnap" target="_blank">MarkupSnap</a> •
+          <a href="https://niemmola.gumroad.com/l/kdpsqueeze" target="_blank">KDP-Squeeze</a> •
+          <a href="https://niemmola.gumroad.com/l/algosqueeze" target="_blank">AlgoSqueeze</a>
+        </div></div>
+      </div>
+    </div>
+  </div>
+  <canvas id="shareCanvas" width="1080" height="1080" style="display:none;"></canvas>
+  <script src="arcade.js"></script>
+</body>
+</html>
