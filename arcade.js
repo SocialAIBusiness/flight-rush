@@ -515,3 +515,42 @@ document.addEventListener("pointerdown", () => {
   if (audioCtx.state === "suspended") audioCtx.resume();
   startMusicLoop();
 }, { once: true });
+
+
+// Universal rock-solid controls (Touch + Mouse + Keyboard)
+function moveBagToClientX(clientX) {
+  const rect = canvas.getBoundingClientRect();
+  const x = (clientX - rect.left) * (canvas.width / rect.width);
+  const third = canvas.width / 3;
+  if (x < third) playerLane = 0;
+  else if (x < third * 2) playerLane = 1;
+  else playerLane = 2;
+}
+
+canvas.addEventListener("touchstart", (e) => {
+  if (e.touches && e.touches.length > 0) {
+    const t = e.touches.item(0);
+    if (state === "ACT1_GATE") {
+      e.preventDefault();
+      moveBagToClientX(t.clientX);
+    } else if (state === "ACT3_BELT") {
+      const rect = canvas.getBoundingClientRect();
+      const x = (t.clientX - rect.left) * (canvas.width / rect.width);
+      const y = (t.clientY - rect.top) * (canvas.height / rect.height);
+      checkBeltTap(x, y);
+    }
+  }
+}, { passive: false });
+
+canvas.addEventListener("touchmove", (e) => {
+  if (state === "ACT1_GATE" && e.touches && e.touches.length > 0) {
+    e.preventDefault();
+    moveBagToClientX(e.touches.item(0).clientX);
+  }
+}, { passive: false });
+
+const origStartFocus = startLevel;
+startLevel = function(lvl) {
+  window.focus();
+  origStartFocus(lvl);
+};
