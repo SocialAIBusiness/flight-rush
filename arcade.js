@@ -11,7 +11,22 @@ let lives = 3, packTimer = 1800, combo = 0, targetBags = 2;
 let bestScore = parseInt(localStorage.getItem("flightrush_best") || "0");
 
 const LANES = new Array(88, 210, 332);
-const ALL_ITEMS = ["🧦", "🎧", "☕", "👕", "👟", "📷", "📚", "🧀", "✂️", "🧴", "🕶️", "🔌"];
+const ITEM_ERAS = Array.of(
+  { maxLvl: 5,   items: Array.of("🧦", "🎧", "☕", "👕", "👟", "📷", "📚", "🧀", "✂️", "🧴", "🕶️", "🔌") },
+  { maxLvl: 15,  items: Array.of("🩱", "🕶️", "🧴", "🩴", "👒", "🤿", "🍉", "🍦", "🩳", "📸", "🍹", "🐚") },
+  { maxLvl: 30,  items: Array.of("🧣", "🧤", "🧥", "🎿", "🍫", "🧶", "⌚", "🥾", "🎒", "🔦", "🧭") },
+  { maxLvl: 45,  items: Array.of("💻", "🛂", "🔌", "📱", "👔", "💼", "🔑", "🎫", "🖊️", "💳", "🔋") },
+  { maxLvl: 999, items: Array.of("👑", "💎", "🏆", "🎸", "🍕", "🍣", "🚀", "🎭", "🎨", "🕹️", "🌍") }
+);
+function getEraPool(lvl) {
+  let pool = new Array();
+  for (let i = 0; i < ITEM_ERAS.length; i++) {
+    pool = pool.concat(ITEM_ERAS[i].items);
+    if (lvl <= ITEM_ERAS[i].maxLvl) break;
+  }
+  return Array.from(new Set(pool));
+}
+let ALL_ITEMS = getEraPool(1);
 const LEVEL_LISTS = [
   ["🧦", "🎧", "☕"],
   ["👕", "👟", "📷", "☕"],
@@ -155,7 +170,9 @@ function drawAirportScene() {
 function startLevel(lvl) {
   if (lvl === 1) totalScore = 0;
   currentLevel = lvl;
-  const list = lvl <= LEVEL_LISTS.length ? LEVEL_LISTS[lvl - 1] : ALL_ITEMS.slice(0, Math.min(8, 5 + (lvl - 5)));
+  ALL_ITEMS = getEraPool(lvl);
+  const shuffled = ALL_ITEMS.slice().sort(() => Math.random() - 0.5);
+  const list = lvl <= LEVEL_LISTS.length ? LEVEL_LISTS[lvl - 1] : shuffled.slice(0, Math.min(8, 6 + Math.floor(lvl / 10)));
   requiredChecklist = list.map(ic => ({ icon: ic, done: false }));
   targetItems = requiredChecklist.length;
   itemsCollected = 0; lives = 3; combo = 0; prepCountdown = 180;
