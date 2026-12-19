@@ -613,5 +613,9 @@ function installPWA() {
   if (deferredPrompt) {
     deferredPrompt.prompt();
     deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+  } else {
+    alert(lang === "en"
+      ? "To add Flight Rush to your Home Screen:\n1. Tap the 3 dots (⋮) or Share icon\n2. Tap Add to Home Screen / Create Shortcut"
+      : "Per aggiungere Flight Rush alla schermata Home:\n1. Tocca i 3 puntini (⋮) o Condividi\n2. Tocca Aggiungi a schermata Home");
   }
 }

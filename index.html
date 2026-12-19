@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Flight Rush — 5-Level Airport Arcade (EN/IT)</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=5">
   <meta name="mobile-web-app-capable" content="yes">
 </head>
 <body>
@@ -12,7 +12,7 @@
     <div class="top-bar">
       <div class="logo">✈️ FLIGHT <span>RUSH</span></div>
       <div class="top-controls">
-        <button id="btn-install" class="pill-btn" style="background:#10b981;border-color:#34d399;display:none;" onclick="installPWA()">📲 App</button>
+        <button id="btn-install" class="pill-btn" style="background:#10b981;border-color:#34d399;display:inline-block;" onclick="installPWA()">📲 App</button>
         <button id="btn-music" class="pill-btn" onclick="toggleMusic()">🎵 Music</button>
         <button id="btn-sound" class="pill-btn" onclick="toggleSound()">🔊 SFX</button>
         <button id="btn-lang" class="pill-btn" onclick="toggleLang()">🇬🇧 EN / 🇮🇹 IT</button>
@@ -27,7 +27,7 @@
         <h1 id="ov-title">FLIGHT RUSH</h1>
         <p id="ov-desc">Pack your bag in time without exceeding 10 kg, catch your flight, and grab your suitcase on the belt across 5 increasingly fast levels!</p>
 
-        <div id="ov-stats" class="stats-card" style="display:none;">
+        <div id="ov-stats" class="stats-card" style="display:inline-block;">
           <div class="big-score" id="ov-score">0</div>
           <div class="rank-lbl" id="ov-rank">LEVEL 1 CLEARED</div>
           <p id="ov-detail" class="detail-txt"></p>
@@ -35,7 +35,7 @@
 
         <button id="btn-start" class="play-btn" onclick="startLevel(1)">▶ START LEVEL 1</button>
 
-        <div id="share-row" class="share-row" style="display:none;">
+        <div id="share-row" class="share-row" style="display:inline-block;">
           <button class="sub-btn" onclick="downloadPoster()">📸 Save Score Card</button>
           <button class="sub-btn" onclick="shareScore()">🔗 Copy Challenge</button>
         </div>
@@ -49,7 +49,7 @@
       </div>
     </div>
   </div>
-  <canvas id="shareCanvas" width="1080" height="1080" style="display:none;"></canvas>
-  <script src="arcade.js?v=3"></script>
+  <canvas id="shareCanvas" width="1080" height="1080" style="display:inline-block;"></canvas>
+  <script src="arcade.js?v=5"></script>
 </body>
 </html>
