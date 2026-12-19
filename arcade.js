@@ -1,7 +1,8 @@
+let musicOn = true;
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 
-let lang = "en", soundOn = true, musicOn = true, musicOn = true, state = "MENU";
+let lang = "en", soundOn = true, state = "MENU";
 let currentLevel = 1, totalScore = 0, itemsCollected = 0, targetItems = 3;
 let playerLane = 1, playerX = 210, entities = new Array(), particles = new Array(), shake = 0, actTimer = 0;
 let myBagColor = "#f97316", myBagTag = "⭐", beltBags = new Array(), beltSpawnTimer = 0, bagsFound = 0;
@@ -555,17 +556,9 @@ startLevel = function(lvl) {
   origStartFocus(lvl);
 };
 
-
-
 function toggleMusic() {
   musicOn = !musicOn;
-  const b = document.getElementById("btn-music");
-  if (b) b.textContent = musicOn ? "🎵 Music" : "🎵 Off";
-  if (!musicOn && bgmTimer) {
-    clearTimeout(bgmTimer);
-    bgmTimer = null;
-    monoRunning = false;
-  } else if (musicOn) {
-    startMusicLoop();
-  }
+  document.getElementById("btn-music").textContent = musicOn ? "🎵 Music" : "🎵 Off";
+  if (!musicOn && bgmTimer) { clearTimeout(bgmTimer); bgmTimer = null; monoRunning = false; }
+  else if (musicOn) { startMusicLoop(); }
 }
