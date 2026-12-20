@@ -37,13 +37,15 @@ const LEVEL_LISTS = [
 let requiredChecklist = new Array();
 
 function getLevelConfig(lvl) {
+  const spd = Math.min(5.4, 1.85 + (lvl - 1) * 0.18);
+  const bSpd = Math.min(6.2, 2.25 + (lvl - 1) * 0.20);
   return {
     lvl: lvl,
-    target: lvl <= 5 ? LEVEL_LISTS[lvl - 1].length : Math.min(8, 5 + (lvl - 5)),
-    dropSpeed: Math.min(7.5, 1.9 + (lvl - 1) * 0.75),
-    spawnRate: Math.max(42, Math.round(215 / Math.min(7.5, 1.9 + (lvl - 1) * 0.75))),
-    beltSpeed: Math.min(8.5, 2.4 + (lvl - 1) * 0.75),
-    beltTime: Math.max(14, 24 - lvl)
+    target: lvl <= 5 ? LEVEL_LISTS[lvl - 1].length : Math.min(8, 5 + Math.floor((lvl - 4) / 3)),
+    dropSpeed: spd,
+    spawnRate: Math.max(44, Math.round(215 / spd)),
+    beltSpeed: bSpd,
+    beltTime: Math.max(16, 25 - Math.floor(lvl / 3))
   };
 }
 
@@ -393,7 +395,13 @@ function shareScore() {
   document.getElementById("ov-detail").textContent = "✅ Challenge copied! Paste it in your group.";
 }
 
-function mainLoop() {
+let lastFrameTime = 0;
+function mainLoop(now) {
+  requestAnimationFrame(mainLoop);
+  if (!now) now = performance.now();
+  if (now - lastFrameTime < 15.5) return; // Lock constant 60fps speed across 60Hz/120Hz screens
+  lastFrameTime = now;
+
   ctx.save();
   if (shake > 0) { ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake); shake *= 0.85; if (shake < 0.5) shake = 0; }
   if (state === "MENU" || state === "LEVEL_UP" || state === "GAMEOVER") drawAirportScene();
@@ -406,9 +414,8 @@ function mainLoop() {
     if (p.life <= 0) particles.splice(i, 1);
   }
   ctx.restore();
-  requestAnimationFrame(mainLoop);
 }
-mainLoop();
+requestAnimationFrame(mainLoop);
 let bgmTimer = null, bgmStep = 0;
 
 // Note exact frequencies (Hz)
