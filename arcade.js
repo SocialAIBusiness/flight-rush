@@ -643,3 +643,14 @@ function installPWA() {
       : "Per aggiungere Flight Rush alla schermata Home:\n1. Tocca i 3 puntini (⋮) o Condividi\n2. Tocca Aggiungi a schermata Home");
   }
 }
+
+
+// Request native fullscreen on mobile when starting a level
+const origStartFS = startLevel;
+startLevel = function(lvl) {
+  const el = document.documentElement;
+  if (!document.fullscreenElement && el.requestFullscreen) {
+    el.requestFullscreen().catch(() => {});
+  }
+  origStartFS(lvl);
+};
