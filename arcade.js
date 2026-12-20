@@ -82,7 +82,8 @@ function toggleLang() {
   if (state === "MENU") {
     document.getElementById("ov-desc").textContent = lang === "en"
       ? "Pack the listed items into your suitcase before time runs out, catch your flight, and grab your bags on the belt!"
-      : "Infila in valigia gli oggetti della lista prima che scada il tempo, prendi il volo e recupera i tuoi bagagli sul nastro!";
+      : "Infila in valigia gli oggetti della lista prima che scada il tempo, prendi il volo e recupera i tuoi bagagli sul nastro attraverso livelli infiniti sempre più veloci!";
+    document.getElementById("ov-badge").textContent = lang === "en" ? "ENDLESS AIRPORT CHALLENGE" : "SFIDA AEROPORTO INFINITA";
     document.getElementById("btn-start").textContent = lang === "en" ? "▶ START LEVEL 1" : "▶ INIZIA LIVELLO 1";
   }
 }
