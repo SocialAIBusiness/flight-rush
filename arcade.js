@@ -226,20 +226,26 @@ function drawAct1() {
   const W = canvas.width, H = canvas.height;
   ctx.fillStyle = "#f8fafc"; ctx.fillRect(0, 0, W, H);
   Array.of(LANES[0]-46, LANES[1]-46, LANES[2]-46).forEach((x, idx) => { ctx.fillStyle = idx % 2 === 0 ? "#e2e8f0" : "#f1f5f9"; ctx.fillRect(x, 0, 92, H); });
-  ctx.fillStyle = "#0f172a"; ctx.fillRect(W/2 - 205, 50, 410, 102);
-  ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5; ctx.strokeRect(W/2 - 205, 50, 410, 102);
-  ctx.font = "14px sans-serif"; ctx.textAlign = "left";
-  ctx.fillText("❤️".repeat(Math.max(0, lives)) + "🖤".repeat(Math.max(0, 3 - lives)), W/2 - 190, 72);
-  ctx.fillStyle = packTimer < 420 ? "#ef4444" : "#facc15"; ctx.font = "bold 14px monospace"; ctx.textAlign = "center";
-  ctx.fillText(`LVL ${currentLevel} • ⏱ ${Math.ceil(packTimer / 60)}s`, W/2, 72);
-  ctx.textAlign = "right"; ctx.fillStyle = "#38bdf8"; ctx.fillText(`${totalScore} PT`, W/2 + 190, 72);
+  const hudW = Math.min(410, W - 16);
+  const hudX = W/2 - hudW/2;
+  ctx.fillStyle = "#0f172a"; ctx.fillRect(hudX, 54, hudW, 98);
+  ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5; ctx.strokeRect(hudX, 54, hudW, 98);
+  ctx.font = "13px sans-serif"; ctx.textAlign = "left";
+  ctx.fillText("❤️".repeat(Math.max(0, lives)) + "🖤".repeat(Math.max(0, 3 - lives)), hudX + 10, 75);
+  ctx.fillStyle = packTimer < 420 ? "#ef4444" : "#facc15"; ctx.font = "bold 13px monospace"; ctx.textAlign = "center";
+  ctx.fillText(`LVL ${currentLevel} • ⏱ ${Math.ceil(packTimer / 60)}s`, W/2, 75);
+  ctx.textAlign = "right"; ctx.fillStyle = "#38bdf8"; ctx.fillText(`${totalScore} PT`, hudX + hudW - 10, 75);
+  const slotStep = Math.min(46, Math.floor((hudW - 20) / Math.max(1, requiredChecklist.length)));
+  const slotW = slotStep - 6;
+  const totalSlotsW = requiredChecklist.length * slotStep - 6;
+  const startSlotsX = W/2 - totalSlotsW / 2;
   requiredChecklist.forEach((item, idx) => {
-    const bx = W/2 - 185 + idx * 46;
+    const bx = startSlotsX + idx * slotStep;
     ctx.fillStyle = item.done ? "#10b981" : "#1e293b";
-    ctx.beginPath(); ctx.roundRect(bx, 86, 40, 50, 8); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(bx, 88, slotW, 50, 8); ctx.fill();
     ctx.strokeStyle = item.done ? "#6ee7b7" : "#f97316"; ctx.lineWidth = 2.5; ctx.stroke();
-    ctx.font = "22px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText(item.done ? "✅" : item.icon, bx + 20, 111);
+    ctx.font = "21px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(item.done ? "✅" : item.icon, bx + slotW/2, 113);
   });
   entities.forEach(en => {
     const x = LANES[en.lane];
@@ -322,11 +328,12 @@ function updateAndDrawAct3() {
     if (!b.grabbed) drawSuitcase(b.x, b.y, b.color, b.sticker, 0.95);
     if (b.x > W + 70 || b.x < -70) beltBags.splice(i, 1);
   }
-  ctx.fillStyle = "#0f172a"; ctx.fillRect(W/2 - 200, 54, 400, 48);
+  const bHudW = Math.min(400, W - 16);
+  ctx.fillStyle = "#0f172a"; ctx.fillRect(W/2 - bHudW/2, 54, bHudW, 48);
   ctx.fillStyle = "#facc15"; ctx.font = "bold 14px monospace"; ctx.textAlign = "left";
-  ctx.fillText(`LVL ${currentLevel} • TIME: ${Math.ceil(actTimer / 60)}s`, W/2 - 186, 83);
+  ctx.fillText(`LVL ${currentLevel} • TIME: ${Math.ceil(actTimer / 60)}s`, W/2 - bHudW/2 + 12, 83);
   ctx.textAlign = "right"; ctx.fillStyle = "#10b981";
-  ctx.fillText(`BAGS: ${bagsFound}/${targetBags} • ${totalScore} PT`, W/2 + 186, 83);
+  ctx.fillText(`BAGS: ${bagsFound}/${targetBags} • ${totalScore} PT`, W/2 + bHudW/2 - 12, 83);
   if (actTimer <= 0) endRun(false, lang === "en" ? `TIME UP! FOUND ${bagsFound}/${targetBags} SUITCASES!` : `TEMPO SCADUTO! PRESE ${bagsFound}/${targetBags} VALIGIE!`);
 }
 function checkBeltTap(x, y) {
