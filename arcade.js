@@ -204,7 +204,7 @@ function updateAct1() {
   }
   for (let i = entities.length - 1; i >= 0; i--) {
     const en = entities[i]; en.y += cfg.dropSpeed;
-    if (Math.abs(LANES[en.lane] - playerX) < 28 && Math.abs(en.y - 568) < 34) {
+    if (Math.abs(LANES[en.lane] - playerX) < 28 && Math.abs(en.y - (canvas.height - 135)) < 34) {
       const match = requiredChecklist.find(item => item.icon === en.icon && !item.done);
       if (match) {
         match.done = true; itemsCollected++; combo++;
@@ -254,7 +254,7 @@ function drawAct1() {
     ctx.font = "34px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText(en.icon, x, en.y + 2);
   });
-  drawSuitcase(playerX, 568, myBagColor, myBagTag, 1.15);
+  drawSuitcase(playerX, H - 135, myBagColor, myBagTag, 1.15);
 }
 function drawCartoonPlane(x, y, angle, tick) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(angle);
